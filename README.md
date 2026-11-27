@@ -12,3 +12,7 @@ Otherwise, setting up a repository on GitHub was pretty much straightforward bec
 Laboratory 1: Discussion
 
 I added an optional image to newsfeed_card.dart using the hasImage property. When it is true, the card displays the image; when false, no image is shown. This lets each newsfeed post control whether it includes a photo. 
+
+Laboratory 2: Discussion
+
+Following my professor’s recommendation, I documented the app’s initial appearance so I could compare it with the updated version. I added a notifications screen with 20 feed-based notifications, fixed its navigation and text layout, enabled individual image assets for posts, added a Profile tab, made the AppBar title dynamic, renamed the app FriendLoop, and updated the color palette. 
