@@ -2,16 +2,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
+import 'custom_image.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int numOfLikes;
   final String? imageAsset;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -76,10 +77,14 @@ class NewsFeedCard extends StatelessWidget {
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            imageAsset != null
-                ? _PostImage(assetPath: imageAsset)
-                : SizedBox(height: ScreenUtil().setHeight(1)),
-            SizedBox(height: ScreenUtil().setHeight(10)),
+            if (imageAsset != null && imageAsset.trim().isNotEmpty) ...[
+              CustomImage(
+                source: imageAsset,
+                width: double.infinity,
+                height: ScreenUtil().setHeight(180),
+              ),
+              SizedBox(height: ScreenUtil().setHeight(10)),
+            ],
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -147,21 +152,6 @@ class _ProfileAvatar extends StatelessWidget {
     return CircleAvatar(
       radius: ScreenUtil().setSp(radius),
       backgroundImage: const AssetImage('assets/images/owl.jpg'),
-    );
-  }
-}
-
-class _PostImage extends StatelessWidget {
-  const _PostImage({required this.assetPath});
-
-  final String assetPath;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: ScreenUtil().setHeight(180),
-      child: Image.asset(assetPath, fit: BoxFit.cover),
     );
   }
 }

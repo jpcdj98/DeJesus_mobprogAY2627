@@ -3,17 +3,21 @@ import '../widgets/custom_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class Notification extends StatelessWidget {
-  const Notification({
+import 'custom_image.dart';
+
+class CustomInfo extends StatelessWidget {
+  const CustomInfo({
     super.key,
     required this.name,
     required this.post,
     required this.description,
+    this.imageAsset,
   });
 
   final String name;
   final String post;
   final String description;
+  final String? imageAsset;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +26,14 @@ class Notification extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(Icons.person, size: ScreenUtil().setSp(42)),
+          ClipOval(
+            child: CustomImage(
+              source: imageAsset,
+              width: ScreenUtil().setSp(42),
+              height: ScreenUtil().setSp(42),
+              fallbackIcon: Icons.person,
+            ),
+          ),
           SizedBox(width: ScreenUtil().setWidth(14)),
           Expanded(
             child: Column(

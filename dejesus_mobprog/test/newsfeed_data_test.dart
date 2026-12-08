@@ -2,9 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:dejesus_mobprog/data/newsfeed_data.dart';
 
 void main() {
-  test('provides ten posts and twenty post-context notifications', () {
-    expect(newsFeedPosts, hasLength(10));
-    expect(newsFeedNotifications, hasLength(20));
+  test('provides eleven posts and twenty-two post-context notifications', () {
+    expect(newsFeedPosts, hasLength(11));
+    expect(newsFeedNotifications, hasLength(22));
     expect(
       newsFeedNotifications,
       everyElement(
@@ -30,11 +30,34 @@ void main() {
         .where((post) => post.imageAsset != null)
         .toList();
 
-    expect(postsWithImages, hasLength(2));
+    expect(postsWithImages, hasLength(4));
     expect(
       postsWithImages.map((post) => post.imageAsset),
       containsAll([
+        'assets/images/re350.jpeg',
+        'assets/images/clc450.jpeg',
         'assets/images/uncle dags.jpg',
+        'assets/images/shanti dope.jpg',
+      ]),
+    );
+  });
+
+  test('notifications inherit their post image source', () {
+    final notificationsWithImages = newsFeedNotifications
+        .where((notification) => notification.imageAsset != null)
+        .toList();
+
+    expect(notificationsWithImages, hasLength(8));
+    expect(
+      notificationsWithImages.map((notification) => notification.imageAsset),
+      containsAll([
+        'assets/images/re350.jpeg',
+        'assets/images/re350.jpeg',
+        'assets/images/clc450.jpeg',
+        'assets/images/clc450.jpeg',
+        'assets/images/uncle dags.jpg',
+        'assets/images/uncle dags.jpg',
+        'assets/images/shanti dope.jpg',
         'assets/images/shanti dope.jpg',
       ]),
     );

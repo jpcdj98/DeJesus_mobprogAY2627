@@ -1,4 +1,4 @@
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart' as custom_info;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -18,10 +18,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
       itemCount: newsFeedNotifications.length,
       itemBuilder: (context, index) {
         final notification = newsFeedNotifications[index];
-        return notif.Notification(
+        return custom_info.CustomInfo(
           name: notification.name,
           post: notification.post,
           description: notification.description,
+          imageAsset: notification.imageAsset,
         );
       },
       separatorBuilder: (context, index) => const Divider(height: 1),

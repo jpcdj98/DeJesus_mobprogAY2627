@@ -16,3 +16,7 @@ I added an optional image to newsfeed_card.dart using the hasImage property. Whe
 Laboratory 2: Discussion
 
 Following my professor’s recommendation, I documented the app’s initial appearance so I could compare it with the updated version. I added a notifications screen with 20 feed-based notifications, fixed its navigation and text layout, enabled individual image assets for posts, added a Profile tab, made the AppBar title dynamic, renamed the app FriendLoop, and updated the color palette. 
+
+Laboratory 3: Discussion
+
+I integrated reusable widgets such as PostCard and CustomButton into the Profile screen, and reused the newsfeed data so my profile posts match the posts shown in the feed. I also used GridView for the Photos tab and added my work, education, and relationship details to the About tab. One challenge was that some widget parameters and imports did not match the existing code; I resolved this by aligning the screen with the widgets’ actual APIs. I also added support for asset and network images, with appropriate fallbacks for empty or failed image sources, while hiding the image area when a post has no picture.

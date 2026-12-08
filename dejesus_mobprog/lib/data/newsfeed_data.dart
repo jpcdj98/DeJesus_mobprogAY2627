@@ -19,11 +19,13 @@ class PostNotification {
     required this.name,
     required this.post,
     required this.description,
+    this.imageAsset,
   });
 
   final String name;
   final String post;
   final String description;
+  final String? imageAsset;
 }
 
 const newsFeedPosts = <NewsFeedPost>[
@@ -32,6 +34,14 @@ const newsFeedPosts = <NewsFeedPost>[
     content: 'batibot',
     likes: 100,
     date: 'October 11',
+    imageAsset: 'assets/images/re350.jpeg',
+  ),
+  NewsFeedPost(
+    userName: 'John Paul De Jesus',
+    content: 'cl450',
+    likes: 0,
+    date: 'October 12',
+    imageAsset: 'assets/images/clc450.jpeg',
   ),
   NewsFeedPost(
     userName: 'Uncle Dags',
@@ -98,11 +108,13 @@ final newsFeedNotifications = List<PostNotification>.unmodifiable(
         name: post.userName,
         post: post.content,
         description: 'liked your post',
+        imageAsset: post.imageAsset,
       ),
       PostNotification(
         name: post.userName,
         post: post.content,
         description: 'commented on your post',
+        imageAsset: post.imageAsset,
       ),
     ],
   ),
