@@ -19,12 +19,16 @@ class PostNotification {
     required this.name,
     required this.post,
     required this.description,
+    required this.date,
+    required this.numOfLikes,
     this.imageAsset,
   });
 
   final String name;
   final String post;
   final String description;
+  final String date;
+  final int numOfLikes;
   final String? imageAsset;
 }
 
@@ -108,12 +112,16 @@ final newsFeedNotifications = List<PostNotification>.unmodifiable(
         name: post.userName,
         post: post.content,
         description: 'liked your post',
+        date: post.date,
+        numOfLikes: post.likes,
         imageAsset: post.imageAsset,
       ),
       PostNotification(
         name: post.userName,
         post: post.content,
         description: 'commented on your post',
+        date: post.date,
+        numOfLikes: post.likes,
         imageAsset: post.imageAsset,
       ),
     ],

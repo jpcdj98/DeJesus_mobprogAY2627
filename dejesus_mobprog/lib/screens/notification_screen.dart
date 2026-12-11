@@ -18,10 +18,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
       itemCount: newsFeedNotifications.length,
       itemBuilder: (context, index) {
         final notification = newsFeedNotifications[index];
-        return custom_info.CustomInfo(
+        return custom_info.CustomInformation(
           name: notification.name,
           post: notification.post,
           description: notification.description,
+          date: notification.date,
+          numOfLikes: notification.numOfLikes,
+          imageUrl: notification.imageAsset ?? '',
           imageAsset: notification.imageAsset,
         );
       },

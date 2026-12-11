@@ -20,3 +20,7 @@ Following my professor’s recommendation, I documented the app’s initial appe
 Laboratory 3: Discussion
 
 I integrated reusable widgets such as PostCard and CustomButton into the Profile screen, and reused the newsfeed data so my profile posts match the posts shown in the feed. I also used GridView for the Photos tab and added my work, education, and relationship details to the About tab. One challenge was that some widget parameters and imports did not match the existing code; I resolved this by aligning the screen with the widgets’ actual APIs. I also added support for asset and network images, with appropriate fallbacks for empty or failed image sources, while hiding the image area when a post has no picture.
+
+Laboratory 4: Discussion
+
+Added a new details_screen.dart and revised the code from notification.dart to use CustomInformation instead, then added the three enhancements, which were to make the PostCard clickable, revise my notification icon as an image, and lastly make the number of likes toggleable for like and unlike for posts whether they're from the newsfeed or from the notification and details screens.
